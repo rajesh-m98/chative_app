@@ -75,15 +75,21 @@ class _ForceUpdateScreenState extends State<ForceUpdateScreen> {
                           width: 60,
                           height: 60,
                           decoration: BoxDecoration(
-                            color: ChativeColors.accentSubtle,
-                            shape: BoxShape.circle,
+                            color: ChativeColors.badgeBg,
+                            borderRadius: BorderRadius.circular(16),
                             border: Border.all(
-                              color: ChativeColors.accent.withValues(alpha: 0.4),
+                              color: ChativeColors.badgeBorder,
                             ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: ChativeColors.accent.withValues(alpha: 0.22),
+                                blurRadius: 18,
+                              ),
+                            ],
                           ),
                           child: const Icon(
                             Icons.system_update_rounded,
-                            color: ChativeColors.accent,
+                            color: ChativeColors.accentLight,
                             size: 30,
                           ),
                         ),

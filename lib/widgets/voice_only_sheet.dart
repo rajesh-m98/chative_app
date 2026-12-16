@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../services/voice_service.dart';
 import '../theme/chative_theme.dart';
 
@@ -82,14 +83,20 @@ class _VoiceOnlySheetState extends State<VoiceOnlySheet> {
       case VoiceCommandType.newChat:
         setState(() => _statusText = 'Starting a new chat...');
         await widget.onStartNewChat();
-        await widget.voiceService.speak('Started a new chat. What would you like to ask?');
-        if (mounted) setState(() => _statusText = 'Ready for your next question');
+        await widget.voiceService.speak(
+          'Started a new chat. What would you like to ask?',
+        );
+        if (mounted) {
+          setState(() => _statusText = 'Ready for your next question');
+        }
         break;
 
       case VoiceCommandType.readSlowly:
         final reply = widget.lastAssistantMessage?.trim() ?? '';
         if (reply.isEmpty) {
-          await widget.voiceService.speak('There is no previous answer to read yet.');
+          await widget.voiceService.speak(
+            'There is no previous answer to read yet.',
+          );
         } else {
           setState(() => _statusText = 'Reading aloud slowly...');
           await widget.voiceService.speak(reply, slow: true);
@@ -104,7 +111,9 @@ class _VoiceOnlySheetState extends State<VoiceOnlySheet> {
       case VoiceCommandType.askQuery:
         setState(() => _statusText = 'Analyzing SAP Business One data...');
         await widget.onAskQuery(parsed.text);
-        if (mounted) setState(() => _statusText = 'Tap mic to ask another question');
+        if (mounted) {
+          setState(() => _statusText = 'Tap mic to ask another question');
+        }
         break;
     }
   }
@@ -141,7 +150,7 @@ class _VoiceOnlySheetState extends State<VoiceOnlySheet> {
                   Icon(Icons.graphic_eq, color: ChativeColors.accent, size: 20),
                   SizedBox(width: 8),
                   Text(
-                    'CHATIVE Voice Assistant',
+                    'AI Voice Assistant',
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -156,7 +165,10 @@ class _VoiceOnlySheetState extends State<VoiceOnlySheet> {
                   widget.voiceService.stopSpeaking();
                   Navigator.of(context).pop();
                 },
-                icon: const Icon(Icons.close, color: ChativeColors.textSecondary),
+                icon: const Icon(
+                  Icons.close,
+                  color: ChativeColors.textSecondary,
+                ),
               ),
             ],
           ),
@@ -165,9 +177,12 @@ class _VoiceOnlySheetState extends State<VoiceOnlySheet> {
             widget.isBusy
                 ? 'Fetching answer...'
                 : speaking
-                    ? 'Speaking (Female Voice)...'
-                    : _statusText,
-            style: const TextStyle(color: ChativeColors.textSecondary, fontSize: 13),
+                ? 'Speaking (Female Voice)...'
+                : _statusText,
+            style: const TextStyle(
+              color: ChativeColors.textSecondary,
+              fontSize: 13,
+            ),
           ),
           const SizedBox(height: 24),
           GestureDetector(
@@ -182,13 +197,18 @@ class _VoiceOnlySheetState extends State<VoiceOnlySheet> {
                     ? ChativeColors.errorRed.withValues(alpha: 0.2)
                     : ChativeColors.accentSubtle,
                 border: Border.all(
-                  color: listening ? ChativeColors.errorRed : ChativeColors.accent,
+                  color: listening
+                      ? ChativeColors.errorRed
+                      : ChativeColors.accent,
                   width: 2.5,
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: (listening ? ChativeColors.errorRed : ChativeColors.accent)
-                        .withValues(alpha: 0.35),
+                    color:
+                        (listening
+                                ? ChativeColors.errorRed
+                                : ChativeColors.accent)
+                            .withValues(alpha: 0.35),
                     blurRadius: 24,
                   ),
                 ],
@@ -196,7 +216,9 @@ class _VoiceOnlySheetState extends State<VoiceOnlySheet> {
               child: Icon(
                 listening ? Icons.stop_rounded : Icons.mic_rounded,
                 size: 42,
-                color: listening ? ChativeColors.errorRed : ChativeColors.accent,
+                color: listening
+                    ? ChativeColors.errorRed
+                    : ChativeColors.accent,
               ),
             ),
           ),
@@ -226,8 +248,15 @@ class _VoiceOnlySheetState extends State<VoiceOnlySheet> {
           if (speaking)
             TextButton.icon(
               onPressed: () => widget.voiceService.stopSpeaking(),
-              icon: const Icon(Icons.volume_off, size: 18, color: ChativeColors.errorRed),
-              label: const Text('Stop Speaking', style: TextStyle(color: ChativeColors.errorRed)),
+              icon: const Icon(
+                Icons.volume_off,
+                size: 18,
+                color: ChativeColors.errorRed,
+              ),
+              label: const Text(
+                'Stop Speaking',
+                style: TextStyle(color: ChativeColors.errorRed),
+              ),
             ),
         ],
       ),

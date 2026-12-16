@@ -32,6 +32,8 @@ class _ChativeAppState extends State<ChativeApp> with WidgetsBindingObserver {
   UserSession? _session;
   bool _restoring = true;
   UpdateCheckResult? _forceUpdate;
+  DateTime? _lastUpdateCheckAt;
+  bool _checkingUpdate = false;
 
   @override
   void initState() {
@@ -48,8 +50,11 @@ class _ChativeAppState extends State<ChativeApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      _checkUpdate();
+    if (state == AppLifecycleState.resumed && !_restoring) {
+      final last = _lastUpdateCheckAt;
+      if (last == null || DateTime.now().difference(last) > const Duration(seconds: 30)) {
+        _checkUpdate();
+      }
     }
   }
 
@@ -59,11 +64,18 @@ class _ChativeAppState extends State<ChativeApp> with WidgetsBindingObserver {
   }
 
   Future<void> _checkUpdate() async {
-    final result = await AppUpdateService.checkForceUpdate();
-    if (!mounted) return;
-    setState(() {
-      _forceUpdate = result.required ? result : null;
-    });
+    if (_checkingUpdate) return;
+    _checkingUpdate = true;
+    try {
+      final result = await AppUpdateService.checkForceUpdate();
+      _lastUpdateCheckAt = DateTime.now();
+      if (!mounted) return;
+      setState(() {
+        _forceUpdate = result.required ? result : null;
+      });
+    } finally {
+      _checkingUpdate = false;
+    }
   }
 
   Future<void> _restoreSession() async {

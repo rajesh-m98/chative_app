@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import 'package:in_app_update/in_app_update.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
+
 import 'registry_service.dart';
 
 class UpdateCheckResult {
@@ -28,9 +30,9 @@ class AppUpdateService {
   static Future<String> getVersionLabel() async {
     try {
       final info = await PackageInfo.fromPlatform();
-      return 'CHATIVE v${info.version}';
+      return 'AI CHATBOT v${info.version}';
     } catch (_) {
-      return 'CHATIVE v1.0.0';
+      return 'AI CHATBOT v1.0.0';
     }
   }
 
@@ -54,8 +56,8 @@ class AppUpdateService {
         final playInfo = await InAppUpdate.checkForUpdate();
         final available =
             playInfo.updateAvailability == UpdateAvailability.updateAvailable ||
-                playInfo.updateAvailability ==
-                    UpdateAvailability.developerTriggeredUpdateInProgress;
+            playInfo.updateAvailability ==
+                UpdateAvailability.developerTriggeredUpdateInProgress;
         if (available) {
           required = true;
           if (playInfo.immediateUpdateAllowed) {
