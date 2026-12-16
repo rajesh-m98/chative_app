@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../services/app_update_service.dart';
 import '../theme/chative_theme.dart';
 
@@ -82,7 +83,9 @@ class _ForceUpdateScreenState extends State<ForceUpdateScreen> {
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: ChativeColors.accent.withValues(alpha: 0.22),
+                                color: ChativeColors.accent.withValues(
+                                  alpha: 0.22,
+                                ),
                                 blurRadius: 18,
                               ),
                             ],
@@ -104,7 +107,7 @@ class _ForceUpdateScreenState extends State<ForceUpdateScreen> {
                         ),
                         const SizedBox(height: 10),
                         Text(
-                          'A newer version of CHATIVE (${widget.status.latestVersion}) is required to continue. Please update from Google Play Store.',
+                          'A newer version of AI CHATBOT (${widget.status.latestVersion}) is required to continue. Please update from Google Play Store.',
                           textAlign: TextAlign.center,
                           style: const TextStyle(
                             fontSize: 13.5,
@@ -143,7 +146,10 @@ class _ForceUpdateScreenState extends State<ForceUpdateScreen> {
                           onPressed: _busy ? null : _handleRetryTap,
                           child: const Text(
                             'I already updated — Check Again',
-                            style: TextStyle(color: ChativeColors.textSecondary, fontSize: 12.5),
+                            style: TextStyle(
+                              color: ChativeColors.textSecondary,
+                              fontSize: 12.5,
+                            ),
                           ),
                         ),
                       ],
